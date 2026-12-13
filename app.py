@@ -8,6 +8,135 @@ from io import StringIO
 
 st.set_page_config(page_title="Smart Email Triage", page_icon="📬", layout="wide")
 
+# ---------- PROFESSIONAL UI THEME ----------
+st.markdown("""
+<style>
+
+/* Main application background */
+.stApp {
+    background-color: #F4F7FB;
+    color: #17243A;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1450px;
+}
+
+/* Main headings */
+h1 {
+    color: #142B4A !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #1D3557 !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #142B4A, #203F68);
+}
+
+[data-testid="stSidebar"] * {
+    color: #FFFFFF !important;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 43, 74, 0.06);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: #142B4A !important;
+    font-weight: 800;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button {
+    background: #2563EB;
+    color: white !important;
+    border: none;
+    border-radius: 9px;
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #1D4ED8;
+    border: none;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* Input fields */
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 9px;
+    border-color: #CBD5E1;
+}
+
+/* Expanders / ticket cards */
+[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 10px;
+    border-bottom: 1px solid #DCE4EF;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #475569;
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #2563EB !important;
+}
+
+/* Data tables */
+[data-testid="stDataFrame"] {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+/* Dividers */
+hr {
+    border-color: #E2E8F0;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
 # ---------- Configuration ----------
 DEFAULT_SLA = {"Bug Reports": 4, "Refund Requests": 24, "General Inquiries": 48, "Spam": 1}
 CATEGORIES = ["Bug Reports", "Refund Requests", "General Inquiries", "Spam"]
@@ -160,8 +289,26 @@ st.sidebar.divider()
 st.sidebar.caption("Demo mode • Rule-based NLP • No live mailbox connection")
 
 # ---------- Header ----------
-st.title("📬 Smart Email Triage & Action Board")
-st.caption("AI-assisted customer support inbox • classify • prioritize • track • resolve")
+
+st.markdown("""
+<div style="
+    background: linear-gradient(110deg, #142B4A, #2563EB);
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+">
+    <h1 style="color:white !important; margin:0;">
+        📬 Smart Email Triage
+    </h1>
+    <p style="color:#DBEAFE; margin:8px 0 0 0; font-size:16px;">
+        Intelligent Support Management & Action Board
+    </p>
+    <p style="color:#BFDBFE; margin:5px 0 0 0; font-size:13px;">
+        Classify • Prioritize • Track • Resolve
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
 if not st.session_state.tickets.empty:
     df = st.session_state.tickets
     c1,c2,c3,c4 = st.columns(4)
