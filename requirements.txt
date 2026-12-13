@@ -1,2 +1,4 @@
-streamlit>=1.35.0
-pandas>=2.0.0s
+streamlit
+pandas>=2.0.0
+numpy
+scikit-learn
